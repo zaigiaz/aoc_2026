@@ -1,0 +1,6 @@
+* day one
+Day one uses a sparse-array to keep track of freq and relate back to original number,
+multiply's them all and returns answer
+
+second part needs 999 for freq so branch logic works correctly.
+
