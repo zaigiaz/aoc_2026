@@ -13,9 +13,9 @@ void read_data(u16 * data);
 static u16 line_count = 0;
 
 typedef struct {
+  u16 num;
   u16 freq;
-  u16 count;
-} entry;
+} rank;
 
 int main(void) {
 
@@ -29,10 +29,10 @@ int main(void) {
 
   // find frequencies
   for Range(0, line_count, i) {
-      freq_map[data[i]] += 1;
-    }
+    freq_map[data[i]] += 1;
+  }
   
-  entry top3[3] = {{0,999} ,{0,999}, {0,999}}; 
+  rank top3[3] = {{0,999} ,{0,999}, {0,999}}; 
   for Range(0, MAP_SIZE, i) {
       u16 freq = freq_map[i];
 
@@ -40,37 +40,38 @@ int main(void) {
       if(freq == 0)
 	continue;
 
-      if(freq < top3[FIRST].count) {
+      if(freq < top3[FIRST].freq) {
 	top3[THIRD] = top3[SECOND];
 	top3[SECOND] = top3[FIRST];
-	top3[FIRST] = (entry){i, freq};
+	top3[FIRST] = (rank){i, freq};
 	continue;
       }
       
-      else if(freq < top3[SECOND].count) {
+      else if(freq < top3[SECOND].freq) {
 	top3[THIRD] = top3[SECOND];
-	top3[SECOND] = (entry){i, freq};
+	top3[SECOND] = (rank){i, freq};
 	continue;
       }
 
-      else if(freq < top3[THIRD].count) {
-	top3[THIRD] = (entry){i, freq};
+      else if(freq < top3[THIRD].freq) {
+	top3[THIRD] = (rank){i, freq};
 	continue;
       }
     }
 
-  printf("first: %u, second: %u, third: %u\n", top3[FIRST].freq, top3[SECOND].freq, top3[THIRD].freq);
-  printf("final answer: %u", (u64)(top3[FIRST].freq * top3[SECOND].freq * top3[THIRD].freq));
+  printf("first: %u, second: %u, third: %u\n", top3[FIRST].num, top3[SECOND].num, top3[THIRD].num);
+  printf("final answer: %u", (u64)(top3[FIRST].num * top3[SECOND].num * top3[THIRD].num));
 }
 
 // read the data from the file and put into data array
 void read_data(u16 * data) {
   char line[16];
-  FILE *file = fopen("day_1.dat", "r");
+  FILE *file = fopen("data/day_1.dat", "r");
   if(file == NULL) return;
 
   while(fgets(line, sizeof(line), file) != NULL) {
     data[line_count] = atoi(line);
     ++line_count;
   }
+  fclose(file);
 }

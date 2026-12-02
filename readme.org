@@ -1,6 +1,10 @@
-* day one
+* Day One
 Day one uses a sparse-array to keep track of freq and relate back to original number,
 multiply's them all and returns answer
 
 second part needs 999 for freq so branch logic works correctly.
+
+can probably bump to c23 and use qsort with comp function if further days are more complicated
+
+* Day Two 
 

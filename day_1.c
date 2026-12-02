@@ -15,7 +15,7 @@ static u16 line_count = 0;
 typedef struct {
   u16 num;
   u16 freq;
-} entry;
+} rank;
 
 int main(void) {
 
@@ -32,7 +32,7 @@ int main(void) {
     freq_map[data[i]] += 1;
   }
   
-  entry top3[3] = {{0,0} ,{0,0}, {0,0}}; 
+  rank top3[3] = {{0,0} ,{0,0}, {0,0}}; 
   for Range(0, MAP_SIZE, i) {
       u16 freq = freq_map[i];
 
@@ -43,18 +43,18 @@ int main(void) {
       if(freq > top3[FIRST].freq) {
 	top3[THIRD] = top3[SECOND];
 	top3[SECOND] = top3[FIRST];
-	top3[FIRST] = (entry){i, freq};
+	top3[FIRST] = (rank){i, freq};
 	continue;
       }
       
       else if(freq > top3[SECOND].freq) {
 	top3[THIRD] = top3[SECOND];
-	top3[SECOND] = (entry){i, freq};
+	top3[SECOND] = (rank){i, freq};
 	continue;
       }
 
       else if(freq > top3[THIRD].freq) {
-	top3[THIRD] = (entry){i, freq};
+	top3[THIRD] = (rank){i, freq};
 	continue;
       }
   }
@@ -66,11 +66,12 @@ int main(void) {
 // read the data from the file and put into data array
 void read_data(u16 * data) {
   char line[16];
-  FILE *file = fopen("day_1.dat", "r");
+  FILE *file = fopen("data/day_1.dat", "r");
   if(file == NULL) return;
 
   while(fgets(line, sizeof(line), file) != NULL) {
     data[line_count] = atoi(line);
     ++line_count;
   }
+  fclose(file);
 }
